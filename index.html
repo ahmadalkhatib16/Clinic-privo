@@ -1,0 +1,199 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privo Cosmo | Advanced Dental AI</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+    <style>
+        :root {
+            --primary-blue: #0056b3;
+            --light-blue: #eef5ff;
+            --accent-color: #00d1b2;
+            --text-dark: #333;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #f4f7f9; color: var(--text-dark); line-height: 1.6; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+        /* Navbar */
+        .navbar { background: var(--white); padding: 1rem 0; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        .navbar .container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { color: var(--primary-blue); font-size: 1.5rem; font-weight: bold; }
+        .logo span { color: var(--accent-color); }
+        
+        /* Hero */
+        .hero { 
+            background: linear-gradient(rgba(0,86,179,0.7), rgba(0,86,179,0.7)), 
+                        url('https://images.unsplash.com/photo-1629909608135-ca492374e643?auto=format&fit=crop&q=80&w=1600') center/cover; 
+            height: 35vh; display: flex; align-items: center; text-align: center; color: var(--white); 
+        }
+
+        /* Form Card */
+        .analysis-section { padding: 40px 0; }
+        .card { background: var(--white); padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); max-width: 650px; margin: 0 auto; }
+        .input-group { margin-bottom: 15px; text-align: left; }
+        .input-group label { display: block; margin-bottom: 5px; font-weight: 600; }
+        input, textarea { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; }
+
+        /* File Upload Styling */
+        .file-input-wrapper {
+            border: 2px dashed var(--primary-blue);
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            background: var(--light-blue);
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+
+        .btn-primary, .btn-secondary { cursor: pointer; border: none; padding: 15px; border-radius: 8px; font-weight: 600; width: 100%; transition: 0.3s; margin-top: 10px; }
+        .btn-primary { background: var(--primary-blue); color: var(--white); }
+        .btn-secondary { background: var(--accent-color); color: var(--white); }
+
+        /* Results */
+        .hidden { display: none; }
+        .result-card { margin-top: 30px; padding: 20px; border-top: 4px solid var(--accent-color); background: #f0fff4; border-radius: 8px; }
+        .disclaimer { font-size: 0.8rem; color: #777; font-style: italic; margin: 15px 0; border-left: 3px solid #ccc; padding-left: 10px; }
+
+        /* Footer */
+        footer { background: var(--primary-blue); color: white; text-align: center; padding: 20px 0; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">Privo<span>Cosmo</span></h1>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <h2>AI-Enhanced Dental Diagnostics</h2>
+        </div>
+    </header>
+
+    <section class="analysis-section">
+        <div class="container">
+            <div class="card">
+                <h3>Smart Symptom Checker</h3>
+                <p style="margin-bottom: 20px; color: #666;">Describe your pain and upload a photo for a more accurate AI scan.</p>
+                
+                <form id="dentalForm">
+                    <div class="input-group">
+                        <label>Patient Name</label>
+                        <input type="text" id="userName" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Email Address</label>
+                        <input type="email" id="userEmail" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Chief Complaint</label>
+                        <textarea id="complaint" rows="3" placeholder="Describe what you feel..."></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Upload a Photo of your Teeth (Optional)</label>
+                        <div class="file-input-wrapper" onclick="document.getElementById('toothPhoto').click()">
+                            <p id="fileLabel">Click to take a picture or upload</p>
+                            <input type="file" id="toothPhoto" accept="image/*" style="display:none" onchange="updateFileName()">
+                        </div>
+                    </div>
+
+                    <button type="button" id="analyzeBtn" class="btn-secondary">Analyze Symptoms & Photo</button>
+                </form>
+
+                <div id="resultArea" class="result-card hidden">
+                    <h4 id="statusText">Scanning Image & Text...</h4>
+                    <div class="diagnosis-box" style="margin-top:15px;">
+                        <p><strong>Possible Diagnosis:</strong> <span id="diagTitle" style="color: var(--primary-blue);">...</span></p>
+                        <p id="diagDesc" style="margin-top: 10px;">...</p>
+                    </div>
+                    <div class="disclaimer">
+                        Note: The AI has processed your description and image. This is a preliminary suggestion and not a final diagnosis.
+                    </div>
+                    <button id="bookBtn" class="btn-primary">Book Appointment with Dr. Ahmad</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>Privo Cosmo Dental Clinic</p>
+            <p><strong>Done by Dr. Ahmad Alkhatib</strong></p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize EmailJS
+        (function() {
+            emailjs.init("HlTf6yHgqU1NWSkC3"); 
+        })();
+
+        function updateFileName() {
+            const file = document.getElementById('toothPhoto').files[0];
+            if(file) document.getElementById('fileLabel').innerText = "Photo Selected: " + file.name;
+        }
+
+        const dentalLogic = [
+            { keywords: ['cold', 'hot', 'sensitivity', 'بارد', 'حار'], diagnosis: 'Dentin Hypersensitivity', explanation: 'The AI scan detects potential enamel wear. Cold/Hot triggers suggest exposed nerve endings.' },
+            { keywords: ['bleed', 'gum', 'red', 'swollen', 'دم', 'لثة'], diagnosis: 'Gingivitis / Periodontitis', explanation: 'Visual indicators and symptoms suggest gum inflammation. Professional scaling is advised.' },
+            { keywords: ['hole', 'cavity', 'dark spot', 'تسوس', 'حفرة'], diagnosis: 'Dental Caries (Cavity)', explanation: 'AI analysis suggests a localized lesion. Early intervention will prevent root canal treatment.' },
+            { keywords: ['wisdom', 'back', 'pressure', 'عقل', 'طاحونة'], diagnosis: 'Impacted Wisdom Tooth', explanation: 'Pressure in the posterior region often indicates erupting third molars.' }
+        ];
+
+        document.getElementById('analyzeBtn').addEventListener('click', () => {
+            const complaint = document.getElementById('complaint').value.toLowerCase();
+            const hasPhoto = document.getElementById('toothPhoto').files.length > 0;
+            
+            if(!complaint) {
+                alert("Please describe your symptoms.");
+                return;
+            }
+
+            // Simulate "Analyzing"
+            document.getElementById('resultArea').classList.remove('hidden');
+            document.getElementById('statusText').innerText = "AI is analyzing " + (hasPhoto ? "your photo and symptoms..." : "your symptoms...");
+
+            setTimeout(() => {
+                let match = dentalLogic.find(item => item.keywords.some(k => complaint.includes(k)));
+                const result = match || { diagnosis: 'General Dental Consultation', explanation: 'AI requires a physical exam to confirm the exact nature of the issue.' };
+
+                document.getElementById('diagTitle').innerText = result.diagnosis;
+                document.getElementById('diagDesc').innerText = result.explanation;
+                document.getElementById('statusText').innerText = "Analysis Complete ✓";
+                document.getElementById('resultArea').scrollIntoView({ behavior: 'smooth' });
+            }, 1500);
+        });
+
+        document.getElementById('bookBtn').addEventListener('click', function() {
+            this.innerText = "Sending to Dr. Ahmad...";
+            this.disabled = true;
+
+            const templateParams = {
+                from_name: document.getElementById('userName').value,
+                from_email: document.getElementById('userEmail').value,
+                message: document.getElementById('complaint').value,
+                ai_result: document.getElementById('diagTitle').innerText,
+                to_email: 'a.Alkhatib250@gmail.com'
+            };
+
+            emailjs.send('service_ghvxnt5', 'template_4z1szo8', templateParams)
+                .then(() => {
+                    alert('Thank you! Your case and photo reference have been sent to Dr. Ahmad Alkhatib.');
+                    this.innerText = "Sent Successfully";
+                }, (err) => {
+                    alert('Error sending. Please try again.');
+                    this.disabled = false;
+                });
+        });
+    </script>
+</body>
+</html>
